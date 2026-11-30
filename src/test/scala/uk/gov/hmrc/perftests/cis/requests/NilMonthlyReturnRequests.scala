@@ -122,12 +122,12 @@ object NilMonthlyReturnRequests extends ServicesConfiguration with CisPerformanc
 
   val getDeclarationPage: HttpRequestBuilder =
     http("[get ] Declaration page")
-      .get(cisFrontendUrl + "/monthly-return/declaration-no-payments-made")
+      .get(cisFrontendUrl + "/monthly-return/declaration-no-payments-made/#{flowId}")
       .check(status.is(200))
 
   val postDeclarationPage: HttpRequestBuilder =
     http("[post] Declaration page")
-      .get(cisFrontendUrl + "/monthly-return/declaration-no-payments-made/continue")
+      .get(cisFrontendUrl + "/monthly-return/declaration-no-payments-made/continue/#{flowId}")
       .check(status.is(303))
 
   val getChangeInactivityWarningPage: HttpRequestBuilder =
@@ -181,7 +181,7 @@ object NilMonthlyReturnRequests extends ServicesConfiguration with CisPerformanc
 
   val postSubmissionSendPage: HttpRequestBuilder =
     http("[post] Submission Sending page")
-      .get(cisFrontendUrl + "/monthly-return/submission-send")
+      .get(cisFrontendUrl + "/monthly-return/submission-send/#{flowId}")
       .check(status.is(303))
 
   val getPollingPage: HttpRequestBuilder =
