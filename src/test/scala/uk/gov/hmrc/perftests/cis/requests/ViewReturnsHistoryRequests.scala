@@ -30,20 +30,20 @@ object ViewReturnsHistoryRequests extends ServicesConfiguration with CisPerforma
 
   val getTaxYearToViewPage: HttpRequestBuilder =
     http("[get ] Which tax year do you want to view")
-      .get(cisManageFrontendUrl + "/history/view-tax-year-submission-history")
+      .get(cisManageFrontendUrl + "/history/800/view-tax-year-submission-history")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postTaxYearToViewPage(year: String): HttpRequestBuilder =
     http("[post] Which tax year do you want to view")
-      .post(cisManageFrontendUrl + "/history/view-tax-year-submission-history")
+      .post(cisManageFrontendUrl + "/history/800/view-tax-year-submission-history")
       .formParam("value", year)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   def getMonthlyReturnHistorySingleYear(year: String): HttpRequestBuilder =
     http("[get ] Monthly return history for single tax year")
-      .get(cisManageFrontendUrl + "/history/monthly-return-history-tax-year/" + year)
+      .get(cisManageFrontendUrl + "/history/800/monthly-return-history-tax-year/" + year)
       .check(status.is(200))
 
   val getMonthlyReturnHistoryAllYears: HttpRequestBuilder =
