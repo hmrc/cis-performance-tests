@@ -331,13 +331,13 @@ object AddCompanySubcontractorRequests extends ServicesConfiguration with CisPer
 
   val getReviewInternationalAddress: HttpRequestBuilder =
     http("[get ] Review the international address for this subcontractor")
-      .get(addressLookupHost + "/#{addressLookupBase}/confirm")
+      .get(addressLookupHost + "/#{addressLookupBase}/international/confirm")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postReviewInternationalAddress: HttpRequestBuilder =
     http("[post] Review the international address for this subcontractor")
-      .post(addressLookupHost + "/#{addressLookupBase}/confirm")
+      .post(addressLookupHost + "/#{addressLookupBase}/international/confirm")
       .disableFollowRedirect
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
