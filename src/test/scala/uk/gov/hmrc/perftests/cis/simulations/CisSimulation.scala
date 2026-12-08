@@ -680,8 +680,8 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getAddressLookupBegin,
     getAddressLookupCountryPicker,
     postAddressLookupCountryPicker("IE-Ireland"),
-    getManuallyEnterAddressPage,
-    postManuallyEnterAddressPage(
+    getInternationalManuallyEnterAddressPage,
+    postInternationalManuallyEnterAddressPage(
       "123 Test Drive Change",
       "Flat 456 Change",
       "Dublin city Change",
@@ -689,8 +689,8 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
       "AB1 2CE",
       "IE"
     ),
-    getReviewAddress,
-    postReviewAddress,
+    getReviewInternationalAddress,
+    postReviewInternationalAddress,
     getReturnToTrustCheckModeFrontendService,
     getTrustCheckYourAnswersPage,
     getChangeAddTrustContactDetailsPage,
