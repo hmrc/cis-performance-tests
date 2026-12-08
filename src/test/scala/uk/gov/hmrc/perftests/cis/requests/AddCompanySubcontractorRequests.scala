@@ -279,8 +279,33 @@ object AddCompanySubcontractorRequests extends ServicesConfiguration with CisPer
     postalCode: String,
     country: String
   ): HttpRequestBuilder =
-    http("[post] What is the address for this company page")
+    http("[post] What is the address for this subcontractor page")
       .post(addressLookupHost + "/#{addressLookupBase}/edit")
+      .formParam("line1", addressLine1)
+      .formParam("line2", addressLine2)
+      .formParam("line3", addressLine3)
+      .formParam("town", town)
+      .formParam("postcode", postalCode)
+      .formParam("countryCode", country)
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
+  val getInternationalManuallyEnterAddressPage: HttpRequestBuilder =
+    http("[get ] What is the international address for this subcontractor page")
+      .get(addressLookupHost + "/#{addressLookupBase}/international/edit")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  def postInternationalManuallyEnterAddressPage(
+    addressLine1: String,
+    addressLine2: String,
+    addressLine3: String,
+    town: String,
+    postalCode: String,
+    country: String
+  ): HttpRequestBuilder =
+    http("[post] What is the international address for this subcontractor page")
+      .post(addressLookupHost + "/#{addressLookupBase}/international/edit")
       .formParam("line1", addressLine1)
       .formParam("line2", addressLine2)
       .formParam("line3", addressLine3)
@@ -298,6 +323,20 @@ object AddCompanySubcontractorRequests extends ServicesConfiguration with CisPer
 
   val postReviewAddress: HttpRequestBuilder =
     http("[post] Review the address for this subcontractor")
+      .post(addressLookupHost + "/#{addressLookupBase}/confirm")
+      .disableFollowRedirect
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+      .check(headerRegex("Location", "[?&]id=([^&]+)").saveAs("id"))
+
+  val getReviewInternationalAddress: HttpRequestBuilder =
+    http("[get ] Review the international address for this subcontractor")
+      .get(addressLookupHost + "/#{addressLookupBase}/confirm")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  val postReviewInternationalAddress: HttpRequestBuilder =
+    http("[post] Review the international address for this subcontractor")
       .post(addressLookupHost + "/#{addressLookupBase}/confirm")
       .disableFollowRedirect
       .formParam("csrfToken", f"#{csrfToken}")

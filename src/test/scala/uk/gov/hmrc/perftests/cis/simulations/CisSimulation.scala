@@ -367,8 +367,8 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getAddressLookupBegin,
     getAddressLookupCountryPicker,
     postAddressLookupCountryPicker("IE-Ireland"),
-    getManuallyEnterAddressPage,
-    postManuallyEnterAddressPage(
+    getInternationalManuallyEnterAddressPage,
+    postInternationalManuallyEnterAddressPage(
       "25 Oakley Road",
       "Flat 69",
       "",
@@ -376,8 +376,8 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
       "SW22 42F",
       "IE"
     ),
-    getReviewAddress,
-    postReviewAddress,
+    getReviewInternationalAddress,
+    postReviewInternationalAddress,
     getReturnToIndividualNormalModeFrontendService,
     getAddIndividualContactDetailsPage,
     postAddIndividualContactDetailsPage("false"),
