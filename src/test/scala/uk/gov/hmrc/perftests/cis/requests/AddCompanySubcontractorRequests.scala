@@ -25,201 +25,201 @@ object AddCompanySubcontractorRequests extends ServicesConfiguration with CisPer
 
   val getCompanyNamePage: HttpRequestBuilder =
     http("[get ] What is the company name page")
-      .get(cisContractorFrontendUrl + "/add/company/company-name")
+      .get(cisContractorFrontendUrl + "/add/company/company-name/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyNamePage(companyName: String): HttpRequestBuilder =
     http("[post] What is the company name page")
-      .post(cisContractorFrontendUrl + "/add/company/company-name")
+      .post(cisContractorFrontendUrl + "/add/company/company-name/#{flowId}")
       .formParam("value", companyName)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getAddCompanyAddressPage: HttpRequestBuilder =
     http("[get ] Do you want to add an address for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/check-address")
+      .get(cisContractorFrontendUrl + "/add/company/check-address/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postAddCompanyAddressPage(option: String): HttpRequestBuilder =
     http("[post] Do you want to add an address for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/check-address")
+      .post(cisContractorFrontendUrl + "/add/company/check-address/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyContactDetailsPage: HttpRequestBuilder =
     http("[get ] What is the contact method for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/add-contact-details")
+      .get(cisContractorFrontendUrl + "/add/company/add-contact-details/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyContactDetailsPage(option: String): HttpRequestBuilder =
     http("[post] What is the contact method for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/add-contact-details")
+      .post(cisContractorFrontendUrl + "/add/company/add-contact-details/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyEmailAddressPage: HttpRequestBuilder =
     http("[get ] What is the company email address page")
-      .get(cisContractorFrontendUrl + "/add/company/email-address")
+      .get(cisContractorFrontendUrl + "/add/company/email-address/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyEmailAddressPage(email: String): HttpRequestBuilder =
     http("[post] What is the company email address page")
-      .post(cisContractorFrontendUrl + "/add/company/email-address")
+      .post(cisContractorFrontendUrl + "/add/company/email-address/#{flowId}")
       .formParam("value", email)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyPhoneNumberPage: HttpRequestBuilder =
     http("[get ] What is the company phone number page")
-      .get(cisContractorFrontendUrl + "/add/company/phone-number")
+      .get(cisContractorFrontendUrl + "/add/company/phone-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyPhoneNumberPage(phoneNumber: String): HttpRequestBuilder =
     http("[post] What is the company phone number page")
-      .post(cisContractorFrontendUrl + "/add/company/phone-number")
+      .post(cisContractorFrontendUrl + "/add/company/phone-number/#{flowId}")
       .formParam("value", phoneNumber)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyMobileNumberPage: HttpRequestBuilder =
     http("[get ] What is the company mobile number page")
-      .get(cisContractorFrontendUrl + "/add/company/mobile-number")
+      .get(cisContractorFrontendUrl + "/add/company/mobile-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyMobileNumberPage(mobileNumber: String): HttpRequestBuilder =
     http("[post] What is the company mobile number page")
-      .post(cisContractorFrontendUrl + "/add/company/mobile-number")
+      .post(cisContractorFrontendUrl + "/add/company/mobile-number/#{flowId}")
       .formParam("value", mobileNumber)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getAddCompanyUTRPage: HttpRequestBuilder =
     http("[get ] Does this company have a UTR page")
-      .get(cisContractorFrontendUrl + "/add/company/company-has-utr")
+      .get(cisContractorFrontendUrl + "/add/company/company-has-utr/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postAddCompanyUTRPage(option: String): HttpRequestBuilder =
     http("[post] Does this company have a UTR page")
-      .post(cisContractorFrontendUrl + "/add/company/company-has-utr")
+      .post(cisContractorFrontendUrl + "/add/company/company-has-utr/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyUTRPage: HttpRequestBuilder =
     http("[get ] What is the UTR for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/company-utr")
+      .get(cisContractorFrontendUrl + "/add/company/company-utr/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyUTRPage(utr: String): HttpRequestBuilder =
     http("[post] What is the UTR for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/company-utr")
+      .post(cisContractorFrontendUrl + "/add/company/company-utr/#{flowId}")
       .formParam("value", utr)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getAddCompanyCrnPage: HttpRequestBuilder =
     http("[get ] Does this company have a company registration number page")
-      .get(cisContractorFrontendUrl + "/add/company/company-has-registration-number")
+      .get(cisContractorFrontendUrl + "/add/company/company-has-registration-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postAddCompanyCrnPage(option: String): HttpRequestBuilder =
     http("[post] Does this company have a company registration number page")
-      .post(cisContractorFrontendUrl + "/add/company/company-has-registration-number")
+      .post(cisContractorFrontendUrl + "/add/company/company-has-registration-number/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyCrnPage: HttpRequestBuilder =
     http("[get ] What is the company registration number")
-      .get(cisContractorFrontendUrl + "/add/company/company-registration-number")
+      .get(cisContractorFrontendUrl + "/add/company/company-registration-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyCrnPage(Crn: String): HttpRequestBuilder =
     http("[post] What is the company registration number")
-      .post(cisContractorFrontendUrl + "/add/company/company-registration-number")
+      .post(cisContractorFrontendUrl + "/add/company/company-registration-number/#{flowId}")
       .formParam("value", Crn)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getAddCompanyWrnPage: HttpRequestBuilder =
     http("[get ] Is there a works reference number associated with this company page")
-      .get(cisContractorFrontendUrl + "/add/company/company-has-works-reference")
+      .get(cisContractorFrontendUrl + "/add/company/company-has-works-reference/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postAddCompanyWrnPage(option: String): HttpRequestBuilder =
     http("[post] Is there a works reference number associated with this company page")
-      .post(cisContractorFrontendUrl + "/add/company/company-has-works-reference")
+      .post(cisContractorFrontendUrl + "/add/company/company-has-works-reference/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyWrnPage: HttpRequestBuilder =
     http("[get ] What is the works reference number for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/company-works-reference")
+      .get(cisContractorFrontendUrl + "/add/company/company-works-reference/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postCompanyWrnPage(worksRefNumber: String): HttpRequestBuilder =
     http("[post] What is the works reference number for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/company-works-reference")
+      .post(cisContractorFrontendUrl + "/add/company/company-works-reference/#{flowId}")
       .formParam("value", worksRefNumber)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanyCheckYourAnswersPage: HttpRequestBuilder =
     http("[get ] Check your answers before adding this company page")
-      .get(cisContractorFrontendUrl + "/add/company/check-your-answers")
+      .get(cisContractorFrontendUrl + "/add/company/check-your-answers/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postCompanyCheckYourAnswersPage: HttpRequestBuilder =
     http("[post] Check your answers before adding this company page")
-      .post(cisContractorFrontendUrl + "/add/company/check-your-answers")
+      .post(cisContractorFrontendUrl + "/add/company/check-your-answers/#{flowId}")
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeCompanyNamePage: HttpRequestBuilder =
     http("[get ] What is the company name page")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-name")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-name/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeCompanyNamePage(companyName: String): HttpRequestBuilder =
     http("[post] What is the company name page")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-name")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-name/#{flowId}")
       .formParam("value", companyName)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeAddCompanyAddressPage: HttpRequestBuilder =
     http("[get ] Do you want to add an address for this subcontractor page")
-      .get(cisContractorFrontendUrl + "/add/company/change-check-address")
+      .get(cisContractorFrontendUrl + "/add/company/change-check-address/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeAddCompanyAddressPage(option: String): HttpRequestBuilder =
     http("[post] Do you want to add an address for this subcontractor page")
-      .post(cisContractorFrontendUrl + "/add/company/change-check-address")
+      .post(cisContractorFrontendUrl + "/add/company/change-check-address/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val setCompanyAddressLookupCheckMode: HttpRequestBuilder =
     http("[get ] Set company address lookup check mode")
-      .get(cisContractorFrontendUrl + "/add/company/address")
+      .get(cisContractorFrontendUrl + "/add/company/address/#{flowId}")
       .queryParam("changeRoute", "CheckMode")
       .disableFollowRedirect
       .check(status.is(303))
@@ -345,129 +345,129 @@ object AddCompanySubcontractorRequests extends ServicesConfiguration with CisPer
 
   val getReturnToCompanyCheckModeFrontendService: HttpRequestBuilder =
     http("[get ] Redirect to company frontend service in check mode")
-      .get(cisContractorFrontendUrl + "/add/company/address-return/change")
+      .get(cisContractorFrontendUrl + "/add/company/address-return/change/#{flowId}")
       .queryParam("id", "#{id}")
       .check(status.is(303))
 
   val getChangeAddCompanyContactDetailsPage: HttpRequestBuilder =
     http("[get ] Do you want to add contact details for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/change-add-contact-details")
+      .get(cisContractorFrontendUrl + "/add/company/change-add-contact-details/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeAddCompanyContactDetailsPage(option: String): HttpRequestBuilder =
     http("[post] Do you want to add contact details for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/change-add-contact-details")
+      .post(cisContractorFrontendUrl + "/add/company/change-add-contact-details/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeCompanyContactMethodPage: HttpRequestBuilder =
     http("[get ] Which contact method do you want to add for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/change-select-contact-details")
+      .get(cisContractorFrontendUrl + "/add/company/change-select-contact-details/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeCompanyContactMethodPage(contactOption: String): HttpRequestBuilder =
     http("[post] Which contact method do you want to add for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/change-select-contact-details")
+      .post(cisContractorFrontendUrl + "/add/company/change-select-contact-details/#{flowId}")
       .formParam("value[2]", contactOption)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeCompanyMobileNumberPage: HttpRequestBuilder =
     http("[get ] What is the company mobile number page")
-      .get(cisContractorFrontendUrl + "/add/company/change-mobile-number")
+      .get(cisContractorFrontendUrl + "/add/company/change-mobile-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeCompanyMobileNumberPage(mobileNumber: String): HttpRequestBuilder =
     http("[post] What is the company mobile number page")
-      .post(cisContractorFrontendUrl + "/add/company/change-mobile-number")
+      .post(cisContractorFrontendUrl + "/add/company/change-mobile-number/#{flowId}")
       .formParam("value", mobileNumber)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeAddCompanyUTRPage: HttpRequestBuilder =
     http("[get ] Change does this company have a UTR page")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-has-utr")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-has-utr/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeAddCompanyUTRPage(option: String): HttpRequestBuilder =
     http("[post] Change does this company have a UTR page")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-has-utr")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-has-utr/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeCompanyUTRPage: HttpRequestBuilder =
     http("[get ] What is the UTR for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-utr")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-utr/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeCompanyUTRPage(utr: String): HttpRequestBuilder =
     http("[post] What is the UTR for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-utr")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-utr/#{flowId}")
       .formParam("value", utr)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeAddCompanyCrnPage: HttpRequestBuilder =
     http("[get ] Does this company have a company registration number page")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-has-registration-number")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-has-registration-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeAddCompanyCrnPage(option: String): HttpRequestBuilder =
     http("[post] Does this company have a company registration number page")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-has-registration-number")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-has-registration-number/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeCompanyCrnPage: HttpRequestBuilder =
     http("[get ] What is the company registration number")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-registration-number")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-registration-number/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeCompanyCrnPage(companyCrn: String): HttpRequestBuilder =
     http("[post] What is the company registration number")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-registration-number")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-registration-number/#{flowId}")
       .formParam("value", companyCrn)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeAddCompanyWrnPage: HttpRequestBuilder =
     http("[get ] Is there a works reference number associated with this company page")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-has-works-reference")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-has-works-reference/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeAddCompanyWrnPage(option: String): HttpRequestBuilder =
     http("[post] Is there a works reference number associated with this company page")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-has-works-reference")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-has-works-reference/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeCompanyWrnPage: HttpRequestBuilder =
     http("[get ] What is the works reference number for this company page")
-      .get(cisContractorFrontendUrl + "/add/company/change-company-works-reference")
+      .get(cisContractorFrontendUrl + "/add/company/change-company-works-reference/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeCompanyWrnPage(worksRefNumber: String): HttpRequestBuilder =
     http("[post] What is the works reference number for this company page")
-      .post(cisContractorFrontendUrl + "/add/company/change-company-works-reference")
+      .post(cisContractorFrontendUrl + "/add/company/change-company-works-reference/#{flowId}")
       .formParam("value", worksRefNumber)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getCompanySubcontractorAddedPage: HttpRequestBuilder =
     http("[get ] Company subcontractor added")
-      .get(cisContractorFrontendUrl + "/add/company/subcontractor-added")
+      .get(cisContractorFrontendUrl + "/add/company/subcontractor-added/#{flowId}")
       .check(status.is(200))
 }
