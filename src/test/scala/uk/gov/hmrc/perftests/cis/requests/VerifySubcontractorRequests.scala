@@ -23,9 +23,9 @@ import uk.gov.hmrc.performance.conf.ServicesConfiguration
 
 object VerifySubcontractorRequests extends ServicesConfiguration with CisPerformanceTestBase {
 
-  val getVerifySubcontractor: HttpRequestBuilder =
+  def getVerifySubcontractor(cisId: String): HttpRequestBuilder =
     http("[get ] Verify Subcontractors")
-      .get(cisContractorFrontendUrl + "/verify/newest/start/800")
+      .get(cisContractorFrontendUrl + s"/verify/newest/start/$cisId")
       .check(status.is(303))
       .check(headerRegex("Location", "/([^/]+)$").saveAs("parentFlowId"))
 

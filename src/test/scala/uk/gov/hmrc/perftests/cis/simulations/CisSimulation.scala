@@ -999,7 +999,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("verify-subcontractor", "VSP")
     .withRequests(
-      getVerifySubcontractor,
+      getVerifySubcontractor("800"),
       getVerifyWhichSubcontractorPage,
       postVerifyWhichSubcontractorPage(),
       getReverifyExistingSubcontractorPage,
@@ -1031,7 +1031,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getCisReturnDashboardPage,
     getClickSubcontractorsLink,
     getManageYourCISReturnSubcontractorPage("250"),
-    getVerifySubcontractor,
+    getVerifySubcontractor("250"),
     getUnmatchedSubcontractorExist,
     getCheckResultsRedirect,
     getVerificationResults,
@@ -1064,7 +1064,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getCisReturnDashboardPage,
     getClickSubcontractorsLink,
     getManageYourCISReturnSubcontractorPage("275"),
-    getVerifySubcontractor,
+    getVerifySubcontractor("275"),
     getVerifyWhichSubcontractorPage,
     postVerifyWhichInsufficientSubcontractor,
     getVerifyWhichSubcontractorPage2,

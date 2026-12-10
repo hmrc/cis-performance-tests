@@ -146,7 +146,7 @@ object UnmatchedAndInsufficientVerificationRequests extends ServicesConfiguratio
 
   def postProceedInsufficientOptionPage(option: String): HttpRequestBuilder =
     http("[post] Are you sure you want to proceed with including subcontractor in this verification request?")
-      .post(cisContractorFrontendUrl + "/proceed-verifying-subcontractor#/{parentFlowId}/1")
+      .post(cisContractorFrontendUrl + "/proceed-verifying-subcontractor/#{parentFlowId}/1")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
