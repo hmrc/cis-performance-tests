@@ -61,6 +61,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getSignIntoCISRouting,
     getRetrieveClientList,
     getStartRetrieveClientList,
+    getStartFileMonthlyCISReturnsUnfilteredListPage,
     getFileMonthlyCISReturnsUnfilteredListPage,
     postFileMonthlyCISReturnsSearchPage("ER", "EZ10800"),
     getClientFilteredViewFileMonthlyCISReturnPage,
@@ -346,6 +347,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getStartPrepopulation("EZ10450"),
     getUnsuccessfulAutomaticSubcontractorUpdatePage,
     postUnsuccessfulAutomaticSubcontractorUpdatePage,
+    getStartManageContractorDetailsRedirect,
     getManageContractorDetailsRedirect,
     getAddContractorDetailsPage,
     postAddContractorDetailsPage
