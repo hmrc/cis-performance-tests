@@ -24,7 +24,7 @@ import uk.gov.hmrc.performance.conf.ServicesConfiguration
 object ManageClientDetailsRequests extends ServicesConfiguration with CisPerformanceTestBase {
   val getClientDetails: HttpRequestBuilder =
     http("[get ] Client details")
-      .get(cisManageFrontendUrl + "/client-details/manage-client-details")
+      .get(cisManageFrontendUrl + "/client-details/manage-client-details/800")
       .check(status.is(200))
 
   val getWhatIsYourClientReference: HttpRequestBuilder =

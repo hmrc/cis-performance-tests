@@ -88,6 +88,11 @@ object LandingPagesRequests extends ServicesConfiguration with CisPerformanceTes
       .get(cisManageFrontendUrl + "/agent/your-clients")
       .check(status.is(200))
 
+  val getClientFilteredViewRedirect: HttpRequestBuilder =
+    http("[get ] Client filtered view redirect")
+      .get(cisManageFrontendUrl + "/agent/your-clients/start")
+      .check(status.is(303))
+
   val getClientCisReturnDashboardPage: HttpRequestBuilder =
     http("[get ] Client CIS Return Dashboard for UHD Contractor Control Group page")
       .get(cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/800")
