@@ -981,7 +981,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     postEnterTrustUTR("7734321272"),
     getTrustSubcontractorInformationPageNoSubbieRef,
     getEnterTrustWorksRefNumber,
-    postEnterTrustWorksRefNumber("organisation-REF-123"),
+    postEnterTrustWorksRefNumber("Trust-REF-123"),
     getTrustSubcontractorInformationPageNoSubbieRef,
     postTrustSubcontractorInformationPage,
     getTrustSubcontractorUpdated
