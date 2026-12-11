@@ -63,7 +63,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getStartRetrieveClientList,
     getStartFileMonthlyCISReturnsUnfilteredListPage,
     getFileMonthlyCISReturnsUnfilteredListPage,
-    postFileMonthlyCISReturnsSearchPage("ER", "EZ10800"),
+    postFileMonthlyCISReturnsSearchPage("ER"),
     getClientFilteredViewFileMonthlyCISReturnPage,
     getClientCisReturnDashboardPage,
     getRedirectManageCISReturnPage
@@ -254,7 +254,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("amend-nil-to-standard", "ANTS")
     .withRequests(
-      getManageYourCISReturnPage("800"),
+      getManageYourCISReturnPageFromSession,
       getWhichTaxYearToView,
       postWhichTaxYearToView("all"),
       getMonthlyReturnHistoryForAllTaxYears,

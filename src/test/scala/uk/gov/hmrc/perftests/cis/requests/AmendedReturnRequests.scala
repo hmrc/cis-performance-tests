@@ -47,6 +47,36 @@ object AmendedReturnRequests extends ServicesConfiguration with CisPerformanceTe
       .check(status.is(303))
       .check(headerRegex("Location", "[?&]handoffId=([^&]+)").saveAs("id"))
 
+  val getWhichTaxYearToViewFromSession: HttpRequestBuilder =
+    http("[get ] Which tax year do you want to view?")
+      .get(session =>
+        cisManageFrontendUrl + "/history/" + UserData.forUser(session)._2 + "/view-tax-year-submission-history"
+      )
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  def postWhichTaxYearToViewFromSession(option: String): HttpRequestBuilder =
+    http("[post] Which tax year do you want to view?")
+      .post(session =>
+        cisManageFrontendUrl + "/history/" + UserData.forUser(session)._2 + "/view-tax-year-submission-history"
+      )
+      .formParam("value", option)
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
+  val getMonthlyReturnHistoryForAllTaxYearsFromSession: HttpRequestBuilder =
+    http("[get ] Monthly return history for all tax years")
+      .get(session =>
+        cisManageFrontendUrl + "/history/" + UserData.forUser(session)._2 + "/monthly-return-history-all-tax-years"
+      )
+      .check(status.is(200))
+
+  def getConfirmAmendmentRedirectFromSession(year: String, month: String): HttpRequestBuilder =
+    http("[get ] Confirm amendment handoff redirect")
+      .get(session => cisManageFrontendUrl + "/history/" + UserData.forUser(session)._2 + s"/amend/$year/$month")
+      .check(status.is(303))
+      .check(headerRegex("Location", "[?&]handoffId=([^&]+)").saveAs("id"))
+
   val getConfirmAmendmentPage: HttpRequestBuilder =
     http("[get ] Confirm amendment page")
       .get(cisFrontendUrl + "/manage-cis-return/amend-monthly-return/confirm-amendments/multi-tab")
@@ -118,6 +148,12 @@ object AmendedReturnRequests extends ServicesConfiguration with CisPerformanceTe
   val getReturnToLandingPage: HttpRequestBuilder =
     http("[get ] Manage your CIS return")
       .get(cisManageFrontendUrl + "/manage-cis-return/800")
+      .queryParam("contractorName", "PAL-355 Scheme")
+      .check(status.is(200))
+
+  val getReturnToLandingPageFromSession: HttpRequestBuilder =
+    http("[get ] Manage your CIS return")
+      .get(session => cisManageFrontendUrl + "/manage-cis-return/" + UserData.forUser(session)._2)
       .queryParam("contractorName", "PAL-355 Scheme")
       .check(status.is(200))
 

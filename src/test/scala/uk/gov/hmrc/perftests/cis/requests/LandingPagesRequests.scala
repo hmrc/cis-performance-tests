@@ -21,6 +21,17 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 
+object UserData {
+  private val LoginIds = Array(
+    ("EZ00100", "1"),
+    ("EZ10800", "800")
+  )
+
+  // same virtual user -> same index, for the whole journey
+  def forUser(session: Session): (String, String) =
+    LoginIds((session.userId % LoginIds.length).toInt)
+}
+
 object LandingPagesRequests extends ServicesConfiguration with CisPerformanceTestBase {
 
   val getManageFrontend: HttpRequestBuilder =
@@ -80,11 +91,11 @@ object LandingPagesRequests extends ServicesConfiguration with CisPerformanceTes
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
-  def postFileMonthlyCISReturnsSearchPage(searchBy: String, searchFilter: String): HttpRequestBuilder =
+  def postFileMonthlyCISReturnsSearchPage(searchBy: String): HttpRequestBuilder =
     http("[post] Search for client page")
       .post(cisManageFrontendUrl + "/agent/your-clients")
       .formParam("searchBy", searchBy)
-      .formParam("searchFilter", searchFilter)
+      .formParam("searchFilter", session => UserData.forUser(session)._1)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
@@ -100,14 +111,25 @@ object LandingPagesRequests extends ServicesConfiguration with CisPerformanceTes
 
   val getClientCisReturnDashboardPage: HttpRequestBuilder =
     http("[get ] Client CIS Return Dashboard for UHD Contractor Control Group page")
-      .get(cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/800")
+      .get(session =>
+        cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/" + UserData.forUser(session)._2
+      )
       .check(status.is(200))
 
   val getRedirectManageCISReturnPage: HttpRequestBuilder =
     http("[get ] Click Manage CIS Return link on Client CIS Return Dashboard for UHD Contractor Control Group page")
 //      note that this 'get' 303 works
-      .get(cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/800/target/manageYourCisReturn")
+      .get(session =>
+        cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/" + UserData
+          .forUser(session)
+          ._2 + "/target/manageYourCisReturn"
+      )
       .check(status.is(303))
+
+  val getManageYourCISReturnPageFromSession: HttpRequestBuilder =
+    http("[get ] Manage Your CIS Return Dashboard for UHD Contractor Control Group page")
+      .get(session => cisManageFrontendUrl + "/manage-cis-return/" + UserData.forUser(session)._2)
+      .check(status.is(200))
 
   def getManageYourCISReturnPage(cisId: String): HttpRequestBuilder =
     http("[get ] Manage Your CIS Return Dashboard for UHD Contractor Control Group page")
