@@ -989,12 +989,12 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getYourSubcontractorListPage,
     getYourSubcontractorListPage2,
     getDeleteStatus("7"),
-    getCannotDeletePage,
+    getCannotDeletePage("7"),
     getYourSubcontractorListPage,
     getDeleteStatus("2"),
-    getDeleteSubcontractorOption,
-    postDeleteSubcontractorOption("true"),
-    getSubcontractorDeleted
+    getDeleteSubcontractorOption("2"),
+    postDeleteSubcontractorOption("2", "true"),
+    getSubcontractorDeleted("2")
   )
 
   setup("verify-subcontractor", "VSP")
