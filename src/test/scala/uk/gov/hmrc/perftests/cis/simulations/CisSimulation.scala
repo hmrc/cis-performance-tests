@@ -519,7 +519,6 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getPartnershipWrnPage,
     postPartnershipWrnPage("ref12345"),
     getPartnershipCheckYourAnswersPage,
-    postPartnershipCheckYourAnswersPage,
     getChangePartnershipNamePage,
     postChangePartnershipNamePage("CIS Test Partnership Change"),
     getPartnershipCheckYourAnswersPage,
