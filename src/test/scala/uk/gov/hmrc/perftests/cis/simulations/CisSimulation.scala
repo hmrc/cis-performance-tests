@@ -67,7 +67,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getClientFilteredViewFileMonthlyCISReturnPage,
     getClientCisReturnDashboardPage,
     getRedirectManageCISReturnPage
-//    getManageYourCISReturnPage
+//    getManageYourCISReturnPage("800")
   )
 
   setup("manage-client-details", "MClD").withRequests(
@@ -83,6 +83,13 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
   )
 
   setup("manage-contractor-details", "MCoD").withRequests(
+    getAuthPage,
+    postManageAuthPage("Organisation", "EZ00200"),
+    getSession,
+    getManageFrontend,
+    getSignIntoCISPage,
+    getSignIntoCISRouting,
+    getCisReturnDashboardPage,
     getContractorDetailsRedirect,
     getContractorDetailsStartRedirect,
     getContractorDetailsManageRedirect,
@@ -108,8 +115,17 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("standard-monthly-return", "SMRP")
     .withRequests(
-      getFileYourMonthlyCISReturn,
-      postFileYourMonthlyCISReturn,
+      getAuthPage,
+      postManageAuthPage("Organisation", "EZ00275"),
+      getSession,
+      getManageFrontend,
+      getSignIntoCISPage,
+      getSignIntoCISRouting,
+      getCisReturnDashboardPage,
+      getClickManageCISReturnLink,
+      getManageYourCISReturnPage("275"),
+      getFileYourMonthlyCISReturn("275"),
+      postFileYourMonthlyCISReturn("275"),
       getWhichTaxMonthAndYearAreYouFilingAReturnFor,
       postWhichTaxMonthAndYearAreYouFilingAReturnFor,
       getSelectSubcontractors,
@@ -226,9 +242,9 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("view-returns-history", "VRH").withRequests(
     getClickManageCISReturnLink,
-    getManageYourCISReturnPage,
+    getManageYourCISReturnPage("800"),
     getIncompleteReturnPage,
-    getManageYourCISReturnPage,
+    getManageYourCISReturnPage("800"),
     getTaxYearToViewPage,
     postTaxYearToViewPage("2024 to 2025"),
     getMonthlyReturnHistorySingleYear("2024"),
@@ -238,7 +254,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("amend-nil-to-standard", "ANTS")
     .withRequests(
-      getManageYourCISReturnPage,
+      getManageYourCISReturnPage("800"),
       getWhichTaxYearToView,
       postWhichTaxYearToView("all"),
       getMonthlyReturnHistoryForAllTaxYears,
@@ -289,7 +305,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     )
 
   setup("amend-standard-to-nil", "ASTN").withRequests(
-    getManageYourCISReturnPage,
+    getManageYourCISReturnPage("800"),
     getWhichTaxYearToView,
     postWhichTaxYearToView("all"),
     getMonthlyReturnHistoryForAllTaxYears,
@@ -1003,7 +1019,16 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("verify-subcontractor", "VSP")
     .withRequests(
-      getVerifySubcontractor("800"),
+      getAuthPage,
+      postManageAuthPage("Organisation", "EZ101800"),
+      getSession,
+      getManageFrontend,
+      getSignIntoCISPage,
+      getSignIntoCISRouting,
+      getCisReturnDashboardPage,
+      getClickSubcontractorsLink,
+      getManageYourCISReturnSubcontractorPage("1"),
+      getVerifySubcontractor("1"),
       getVerifyWhichSubcontractorPage,
       postVerifyWhichSubcontractorPage(),
       getReverifyExistingSubcontractorPage,

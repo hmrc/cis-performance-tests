@@ -109,9 +109,9 @@ object LandingPagesRequests extends ServicesConfiguration with CisPerformanceTes
       .get(cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/800/target/manageYourCisReturn")
       .check(status.is(303))
 
-  val getManageYourCISReturnPage: HttpRequestBuilder =
+  def getManageYourCISReturnPage(cisId: String): HttpRequestBuilder =
     http("[get ] Manage Your CIS Return Dashboard for UHD Contractor Control Group page")
-      .get(cisManageFrontendUrl + "/manage-cis-return/800")
+      .get(cisManageFrontendUrl + s"/manage-cis-return/$cisId")
       .check(status.is(200))
 
 }

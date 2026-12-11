@@ -28,15 +28,15 @@ import scala.util.Random
 
 object StandardMonthlyReturnRequests extends ServicesConfiguration with CisPerformanceTestBase {
 
-  val getFileYourMonthlyCISReturn: HttpRequestBuilder =
+  def getFileYourMonthlyCISReturn(cisId: String): HttpRequestBuilder =
     http("[get ] File your monthly CIS return page")
-      .get(cisFrontendUrl + "/monthly-return/file-your-monthly-return/800")
+      .get(cisFrontendUrl + s"/monthly-return/file-your-monthly-return/$cisId")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
-  val postFileYourMonthlyCISReturn: HttpRequestBuilder =
+  def postFileYourMonthlyCISReturn(cisId: String): HttpRequestBuilder =
     http("[post] File your monthly CIS return page")
-      .post(cisFrontendUrl + "/monthly-return/file-your-monthly-return/800")
+      .post(cisFrontendUrl + s"/monthly-return/file-your-monthly-return/$cisId")
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
       .check(headerRegex("Location", "/date-confirm-payments/([^/?]+)").saveAs("flowId"))
