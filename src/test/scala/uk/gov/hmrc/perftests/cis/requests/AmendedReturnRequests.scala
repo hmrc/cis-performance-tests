@@ -54,13 +54,21 @@ object AmendedReturnRequests extends ServicesConfiguration with CisPerformanceTe
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
-  val postConfirmAmendmentPage: HttpRequestBuilder =
+  val postConfirmAmendmentNilPage: HttpRequestBuilder =
     http("[post] Confirm amendment page")
       .post(cisFrontendUrl + "/manage-cis-return/amend-monthly-return/confirm-amendments/multi-tab")
       .queryParam("handoffId", "#{id}")
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
-      .check(headerRegex("Location", "/what-do-you-want-to-amend-(?:nil|standard)/([^/?]+)").saveAs("flowId"))
+      .check(headerRegex("Location", "/what-do-you-want-to-amend-nil/([^/?]+)").saveAs("flowId"))
+
+  val postConfirmAmendmentStandardPage: HttpRequestBuilder =
+    http("[post] Confirm amendment page")
+      .post(cisFrontendUrl + "/manage-cis-return/amend-monthly-return/confirm-amendments/multi-tab")
+      .queryParam("handoffId", "#{id}")
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+      .check(headerRegex("Location", "/what-do-you-want-to-amend-standard/([^/?]+)").saveAs("standardFlowId"))
 
   val getWhatDoYouWantToAmendNilReturn: HttpRequestBuilder =
     http("[get ] What do you want to amend? (Nil -> Standard)")
@@ -77,13 +85,13 @@ object AmendedReturnRequests extends ServicesConfiguration with CisPerformanceTe
 
   val getWhatDoYouWantToAmendStandardReturn: HttpRequestBuilder =
     http("[get ] What do you want to amend? (Standard -> Nil)")
-      .get(cisFrontendUrl + "/amend-monthly-return/what-do-you-want-to-amend-standard/#{flowId}")
+      .get(cisFrontendUrl + "/amend-monthly-return/what-do-you-want-to-amend-standard/#{standardFlowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postWhatDoYouWantToAmendStandardReturn(option: String): HttpRequestBuilder =
     http("[get ] What do you want to amend? (Standard -> Nil)")
-      .post(cisFrontendUrl + "/amend-monthly-return/what-do-you-want-to-amend-standard/#{flowId}")
+      .post(cisFrontendUrl + "/amend-monthly-return/what-do-you-want-to-amend-standard/#{standardFlowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
@@ -115,14 +123,69 @@ object AmendedReturnRequests extends ServicesConfiguration with CisPerformanceTe
 
   val getWantToAmendStandardToNil: HttpRequestBuilder =
     http("[get ] Are you sure you want to amend this return to a nil return?")
-      .get(cisFrontendUrl + "/amend-monthly-return/are-you-sure-you-want-to-amend/#{flowId}")
+      .get(cisFrontendUrl + "/amend-monthly-return/are-you-sure-you-want-to-amend/#{standardFlowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postWantToAmendStandardToNil(option: String): HttpRequestBuilder =
     http("[post] Are you sure you want to amend this return to a nil return?")
-      .post(cisFrontendUrl + "/amend-monthly-return/are-you-sure-you-want-to-amend/#{flowId}")
+      .post(cisFrontendUrl + "/amend-monthly-return/are-you-sure-you-want-to-amend/#{standardFlowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
+  val getAmendSubmitInactivityRequest: HttpRequestBuilder =
+    http("[get ] Submit amend inactivity request page")
+      .get(cisFrontendUrl + "/monthly-return/submit-inactivity-request/#{standardFlowId}")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  def postAmendSubmitInactivityRequest(option: String): HttpRequestBuilder =
+    http("[post] Submit Amend inactivity request page")
+      .post(cisFrontendUrl + "/monthly-return/submit-inactivity-request/#{standardFlowId}")
+      .formParam("value", option)
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
+  val getAmendDoYouWantConfirmationByEmailThatThisReturnHasBeenSuccessfullySubmitted: HttpRequestBuilder =
+    http("[get ] Amend: Do you want confirmation by email that this return has been successfully submitted page")
+      .get(cisFrontendUrl + "/monthly-return/do-you-want-email-confirmation/#{standardFlowId}")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  def postAmendDoYouWantConfirmationByEmailThatThisReturnHasBeenSuccessfullySubmitted(
+    option: String
+  ): HttpRequestBuilder =
+    http("[post] Amend: Do you want confirmation by email that this return has been successfully submitted page")
+      .post(cisFrontendUrl + "/monthly-return/do-you-want-email-confirmation/#{standardFlowId}")
+      .formParam("value", option)
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
+  val getAmendDeclarationPage: HttpRequestBuilder =
+    http("[get ] Amend Declaration page")
+      .get(cisFrontendUrl + "/monthly-return/declaration-no-payments-made/#{standardFlowId}")
+      .check(status.is(200))
+
+  val postAmendDeclarationPage: HttpRequestBuilder =
+    http("[post] Amend Declaration page")
+      .get(cisFrontendUrl + "/monthly-return/declaration-no-payments-made/continue/#{standardFlowId}")
+      .check(status.is(303))
+
+  val getAmendCheckYourAnswersBeforeSubmittingYourReturn: HttpRequestBuilder =
+    http("[get ] Amend Check your answers before submitting your return page")
+      .get(cisFrontendUrl + "/monthly-return/check-your-answers/#{standardFlowId}")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  val postAmendCheckYourAnswersBeforeSubmittingYourReturn: HttpRequestBuilder =
+    http("[post] Amend Check your answers before submitting your return page")
+      .post(cisFrontendUrl + "/monthly-return/check-your-answers/#{standardFlowId}")
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
+  val postAmendSubmissionSendPage: HttpRequestBuilder =
+    http("[post] Amend Submission Sending page")
+      .get(cisFrontendUrl + "/monthly-return/submission-send/#{standardFlowId}")
       .check(status.is(303))
 }
