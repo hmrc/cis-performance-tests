@@ -794,11 +794,11 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getYourSubcontractorListPage,
     getSubcontractorInformationRedirect("4"),
     getCompanySubcontractorInformationPage("4"),
-    postCompanySubcontractorInformationPage,
+    postCompanySubcontractorInformationPage("4"),
     getYourSubcontractorListPage,
     getSubcontractorInformationRedirect("4"),
     getCompanySubcontractorInformationPage("4"),
-    getCancelChanges,
+    getCancelCompanyChanges,
     getYourSubcontractorListPage,
     getSubcontractorInformationRedirect("4"),
     getCompanySubcontractorInformationPage("4"),
@@ -835,7 +835,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     postEnterCompanyRegNumber("PE000000"),
     getEnterCompanyWorksRefNumber,
     postEnterCompanyWorksRefNumber("COMP-789"),
-    postCompanySubcontractorInformationPage,
+    postCompanySubcontractorInformationPageNoSubbieRef,
     getCompanySubcontractorUpdated
   )
 
