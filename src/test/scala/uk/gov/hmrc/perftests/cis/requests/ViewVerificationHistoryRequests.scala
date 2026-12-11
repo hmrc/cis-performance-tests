@@ -25,31 +25,29 @@ object ViewVerificationHistoryRequests extends ServicesConfiguration with CisPer
 
   val getSelectTaxYear: HttpRequestBuilder =
     http("[get ] Which tax year do you want to view verification requests from?")
-      .get(cisManageFrontendUrl + "/verify/history/select-tax-year")
+      .get(cisManageFrontendUrl + "/verify/history/select-tax-year/150")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postSelectTaxYear(option: String): HttpRequestBuilder =
     http("[post] Which tax year do you want to view verification requests from?")
-      .post(cisManageFrontendUrl + "/verify/history/select-tax-year")
+      .post(cisManageFrontendUrl + "/verify/history/select-tax-year/150")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getAllTaxYear: HttpRequestBuilder =
     http("[get ] Verification request history for all tax years")
-      .get(cisManageFrontendUrl + "/verify/history/all")
+      .get(cisManageFrontendUrl + "/verify/history/all/150")
       .check(status.is(200))
 
   def getViewVerificationRequest(batchId: String): HttpRequestBuilder =
     http("[get ] Verification request")
-      .get(cisManageFrontendUrl + "/verify/verification-request")
-      .queryParam("verificationBatchId", batchId)
+      .get(cisManageFrontendUrl + s"/verify/verification-request/$batchId/150")
       .check(status.is(200))
 
   def getViewSubmissionReceipt(batchId: String): HttpRequestBuilder =
     http("[get ] Submission receipt")
-      .get(cisManageFrontendUrl + "/verify/history/submission-receipt")
-      .queryParam("verificationBatchId", batchId)
+      .get(cisManageFrontendUrl + s"/verify/history/submission-receipt/$batchId/150")
       .check(status.is(200))
 }

@@ -30,7 +30,7 @@ object AmendIndividualSubcontractorRequests extends ServicesConfiguration with C
 
   def getSubcontractorInformationPage(subbieRef: String): HttpRequestBuilder =
     http("[get ] Subcontractor Information")
-      .get(cisContractorFrontendUrl + "/amend/subcontractor-information")
+      .get(cisContractorFrontendUrl + "/amend/subcontractor-information/#{flowId}")
       .queryParam("subbieResourceRef", subbieRef)
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
@@ -50,7 +50,7 @@ object AmendIndividualSubcontractorRequests extends ServicesConfiguration with C
 
   val getCancelChanges: HttpRequestBuilder =
     http("[get ] Cancel changes")
-      .get(cisContractorFrontendUrl + "/amend/cancel")
+      .get(cisContractorFrontendUrl + "/amend/cancel/#{flowId}")
       .check(status.is(303))
 
   val getAmendNameOptions: HttpRequestBuilder =

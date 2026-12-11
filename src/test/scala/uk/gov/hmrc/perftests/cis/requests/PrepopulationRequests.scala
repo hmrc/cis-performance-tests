@@ -69,20 +69,26 @@ object PrepopulationRequests extends ServicesConfiguration with CisPerformanceTe
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
+  val getStartManageContractorDetailsRedirect: HttpRequestBuilder =
+    http("[get ] Manage contractor details redirect")
+      .get(cisManageContractorUrl + "/contractor-details/manage/start/1")
+      .check(status.is(303))
+      .check(headerRegex("Location", "/contractor-details/manage/([^/?]+)").saveAs("flowId"))
+
   val getManageContractorDetailsRedirect: HttpRequestBuilder =
     http("[get ] Manage contractor details redirect")
-      .get(cisManageContractorUrl + "/contractor-details/manage")
+      .get(cisManageContractorUrl + "/contractor-details/manage/#{flowId}")
       .check(status.is(303))
 
   val getAddContractorDetailsPage: HttpRequestBuilder =
     http("[get ] Add contractor details page")
-      .get(cisManageContractorUrl + "/contractor-details/introduction")
+      .get(cisManageContractorUrl + "/contractor-details/introduction/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postAddContractorDetailsPage: HttpRequestBuilder =
     http("[post] Add contractor details page")
-      .post(cisManageContractorUrl + "/contractor-details/introduction")
+      .post(cisManageContractorUrl + "/contractor-details/introduction/#{flowId}")
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 }
