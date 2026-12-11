@@ -310,9 +310,9 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
   setup("amend-standard-to-nil", "ASTN").withRequests(
     getManageYourCISReturnPage("800"),
     getWhichTaxYearToView("800"),
-    postWhichTaxYearToView("800","all"),
+    postWhichTaxYearToView("800", "all"),
     getMonthlyReturnHistoryForAllTaxYears("800"),
-    getConfirmAmendmentRedirect("800","2024", "6"),
+    getConfirmAmendmentRedirect("800", "2024", "6"),
     getConfirmAmendmentPage,
     postConfirmAmendmentStandardPage,
     getWhatDoYouWantToAmendStandardReturn,
