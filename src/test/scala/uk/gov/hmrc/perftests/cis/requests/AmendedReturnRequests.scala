@@ -23,27 +23,27 @@ import uk.gov.hmrc.performance.conf.ServicesConfiguration
 
 object AmendedReturnRequests extends ServicesConfiguration with CisPerformanceTestBase {
 
-  val getWhichTaxYearToView: HttpRequestBuilder =
+  def getWhichTaxYearToView(cisId: String): HttpRequestBuilder =
     http("[get ] Which tax year do you want to view?")
-      .get(cisManageFrontendUrl + "/history/800/view-tax-year-submission-history")
+      .get(cisManageFrontendUrl + s"/history/$cisId/view-tax-year-submission-history")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
-  def postWhichTaxYearToView(option: String): HttpRequestBuilder =
+  def postWhichTaxYearToView(cisId: String, option: String): HttpRequestBuilder =
     http("[post] Which tax year do you want to view?")
-      .post(cisManageFrontendUrl + "/history/800/view-tax-year-submission-history")
+      .post(cisManageFrontendUrl + s"/history/$cisId/view-tax-year-submission-history")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
-  val getMonthlyReturnHistoryForAllTaxYears: HttpRequestBuilder =
+  def getMonthlyReturnHistoryForAllTaxYears(cisId: String): HttpRequestBuilder =
     http("[get ] Monthly return history for all tax years")
-      .get(cisManageFrontendUrl + "/history/800/monthly-return-history-all-tax-years")
+      .get(cisManageFrontendUrl + s"/history/$cisId/monthly-return-history-all-tax-years")
       .check(status.is(200))
 
-  def getConfirmAmendmentRedirect(year: String, month: String): HttpRequestBuilder =
+  def getConfirmAmendmentRedirect(cisId: String, year: String, month: String): HttpRequestBuilder =
     http("[get ] Confirm amendment handoff redirect")
-      .get(cisManageFrontendUrl + s"/history/800/amend/$year/$month")
+      .get(cisManageFrontendUrl + s"/history/$cisId/amend/$year/$month")
       .check(status.is(303))
       .check(headerRegex("Location", "[?&]handoffId=([^&]+)").saveAs("id"))
 

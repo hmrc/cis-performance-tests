@@ -250,11 +250,18 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("amend-nil-to-standard", "ANTS")
     .withRequests(
-      getManageYourCISReturnPageFromSession,
-      getWhichTaxYearToViewFromSession,
-      postWhichTaxYearToViewFromSession("all"),
-      getMonthlyReturnHistoryForAllTaxYearsFromSession,
-      getConfirmAmendmentRedirectFromSession("2024", "9"),
+      getAuthPage,
+      postManageAuthPage("Organisation", "EZ00225"),
+      getSession,
+      getManageFrontend,
+      getSignIntoCISPage,
+      getSignIntoCISRouting,
+      getCisReturnDashboardPage,
+      getManageYourCISReturnPage("225"),
+      getWhichTaxYearToView("225"),
+      postWhichTaxYearToView("225", "all"),
+      getMonthlyReturnHistoryForAllTaxYears("225"),
+      getConfirmAmendmentRedirect("225", "2024", "9"),
       getConfirmAmendmentPage,
       postConfirmAmendmentNilPage,
       getWhatDoYouWantToAmendNilReturn,
@@ -302,10 +309,10 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("amend-standard-to-nil", "ASTN").withRequests(
     getManageYourCISReturnPage("800"),
-    getWhichTaxYearToView,
-    postWhichTaxYearToView("all"),
-    getMonthlyReturnHistoryForAllTaxYears,
-    getConfirmAmendmentRedirect("2024", "6"),
+    getWhichTaxYearToView("800"),
+    postWhichTaxYearToView("800","all"),
+    getMonthlyReturnHistoryForAllTaxYears("800"),
+    getConfirmAmendmentRedirect("800","2024", "6"),
     getConfirmAmendmentPage,
     postConfirmAmendmentStandardPage,
     getWhatDoYouWantToAmendStandardReturn,
