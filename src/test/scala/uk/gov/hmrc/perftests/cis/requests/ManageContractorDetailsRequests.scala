@@ -28,90 +28,96 @@ object ManageContractorDetailsRequests extends ServicesConfiguration with CisPer
       .get(cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/800/target/contractorDetails")
       .check(status.is(303))
 
+  val getContractorDetailsStartRedirect: HttpRequestBuilder =
+    http("[get ] Contractor details manage redirect")
+      .get(cisManageContractorUrl + "/contractor-details/manage/start/800")
+      .check(status.is(303))
+      .check(headerRegex("Location", "/contractor-details/manage/([^/?]+)").saveAs("flowId"))
+
   val getContractorDetailsManageRedirect: HttpRequestBuilder =
     http("[get ] Contractor details manage redirect")
-      .get(cisManageContractorUrl + "/contractor-details/manage")
+      .get(cisManageContractorUrl + "/contractor-details/manage/#{flowId}")
       .check(status.is(303))
 
   val getContractorDetailsInfoPage: HttpRequestBuilder =
     http("[get ] Contractor details page")
-      .get(cisManageContractorUrl + "/contractor-details/contractor-details-added")
+      .get(cisManageContractorUrl + "/contractor-details/contractor-details-added/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postContractorDetailsInfoPage: HttpRequestBuilder =
     http("[post] Contractor details page")
-      .post(cisManageContractorUrl + "/contractor-details/contractor-details-added")
+      .post(cisManageContractorUrl + "/contractor-details/contractor-details-added/#{flowId}")
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeContractorUTR: HttpRequestBuilder =
     http("[get ] Your contractor's Unique Taxpayer Reference")
-      .get(cisManageContractorUrl + "/contractor-details/change-contractor-utr")
+      .get(cisManageContractorUrl + "/contractor-details/change-contractor-utr/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeContractorUTR(utr: String): HttpRequestBuilder =
     http("[post] Your contractor's Unique Taxpayer Reference")
-      .post(cisManageContractorUrl + "/contractor-details/change-contractor-utr")
+      .post(cisManageContractorUrl + "/contractor-details/change-contractor-utr/#{flowId}")
       .formParam("value", utr)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeContractorSchemeName: HttpRequestBuilder =
     http("[get ] What is your contractor's scheme name?")
-      .get(cisManageContractorUrl + "/contractor-details/change-contractor-scheme-name")
+      .get(cisManageContractorUrl + "/contractor-details/change-contractor-scheme-name/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeContractorSchemeName(name: String): HttpRequestBuilder =
     http("[post] What is your contractor's scheme name?")
-      .post(cisManageContractorUrl + "/contractor-details/change-contractor-scheme-name")
+      .post(cisManageContractorUrl + "/contractor-details/change-contractor-scheme-name/#{flowId}")
       .formParam("value", name)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getRemoveContractorSchemeNameOption: HttpRequestBuilder =
     http("[get ] Are you sure you want to remove the contractor's scheme name?")
-      .get(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/scheme-name")
+      .get(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/scheme-name/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postRemoveContractorSchemeNameOption(option: String): HttpRequestBuilder =
     http("[post] Are you sure you want to remove the contractor's scheme name?")
-      .post(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/scheme-name")
+      .post(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/scheme-name/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getChangeContractorEmailAddress: HttpRequestBuilder =
     http("[get ] What is your contractor's email address?")
-      .get(cisManageContractorUrl + "/contractor-details/change-contractor-email-address")
+      .get(cisManageContractorUrl + "/contractor-details/change-contractor-email-address/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postChangeContractorEmailAddress(email: String): HttpRequestBuilder =
     http("[post] What is your contractor's email address?")
-      .post(cisManageContractorUrl + "/contractor-details/change-contractor-email-address")
+      .post(cisManageContractorUrl + "/contractor-details/change-contractor-email-address/#{flowId}")
       .formParam("value", email)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getRemoveContractorEmailOption: HttpRequestBuilder =
     http("[get ] Are you sure you want to remove the contractor’s email address?")
-      .get(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/email-address")
+      .get(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/email-address/#{flowId}")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   def postRemoveContractorEmailOption(option: String): HttpRequestBuilder =
     http("[post] Are you sure you want to remove the contractor’s email address?")
-      .post(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/email-address")
+      .post(cisManageContractorUrl + "/contractor-details/remove-contractor-detail/email-address/#{flowId}")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
   val getContractorDetailsUpdated: HttpRequestBuilder =
     http("[get ] Contractor details updated")
-      .get(cisManageContractorUrl + "/contractor-details/contractor-details-updated")
+      .get(cisManageContractorUrl + "/contractor-details/contractor-details-updated/#{flowId}")
       .check(status.is(200))
 }

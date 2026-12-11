@@ -74,6 +74,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getWhatIsYourClientReference,
     postWhatIsYourClientReference("TEST-REF"),
     getClientReferenceUpdated,
+    getClientFilteredViewRedirect,
     getClientFilteredViewFileMonthlyCISReturnPage,
     getRemoveClientOptionPage,
     postRemoveClientOptionPage("true"),
@@ -82,6 +83,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("manage-contractor-details", "MCoD").withRequests(
     getContractorDetailsRedirect,
+    getContractorDetailsStartRedirect,
     getContractorDetailsManageRedirect,
     getContractorDetailsInfoPage,
     getChangeContractorUTR,
