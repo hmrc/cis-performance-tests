@@ -251,10 +251,10 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
   setup("amend-nil-to-standard", "ANTS")
     .withRequests(
       getManageYourCISReturnPageFromSession,
-      getWhichTaxYearToView,
-      postWhichTaxYearToView("all"),
-      getMonthlyReturnHistoryForAllTaxYears,
-      getConfirmAmendmentRedirect("2024", "9"),
+      getWhichTaxYearToViewFromSession,
+      postWhichTaxYearToViewFromSession("all"),
+      getMonthlyReturnHistoryForAllTaxYearsFromSession,
+      getConfirmAmendmentRedirectFromSession("2024", "9"),
       getConfirmAmendmentPage,
       postConfirmAmendmentNilPage,
       getWhatDoYouWantToAmendNilReturn,
