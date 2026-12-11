@@ -69,8 +69,13 @@ object LandingPagesRequests extends ServicesConfiguration with CisPerformanceTes
       .get(cisManageFrontendUrl + "/agent/retrieve-client-list/start")
       .check(status.is(303))
 
+  val getStartFileMonthlyCISReturnsUnfilteredListPage: HttpRequestBuilder =
+    http("[get ] Start your client list page")
+      .get(cisManageFrontendUrl + "/agent/your-clients/start")
+      .check(status.is(303))
+
   val getFileMonthlyCISReturnsUnfilteredListPage: HttpRequestBuilder =
-    http("[get ] File monthly CIS returns page")
+    http("[get ] Your client list page")
       .get(cisManageFrontendUrl + "/agent/your-clients")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
