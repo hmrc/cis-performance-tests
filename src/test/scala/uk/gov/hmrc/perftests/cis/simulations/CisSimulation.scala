@@ -63,11 +63,11 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getStartRetrieveClientList,
     getStartFileMonthlyCISReturnsUnfilteredListPage,
     getFileMonthlyCISReturnsUnfilteredListPage,
-    postFileMonthlyCISReturnsSearchPage("ER", "EZ10800"),
+    postFileMonthlyCISReturnsSearchPage("ER"),
     getClientFilteredViewFileMonthlyCISReturnPage,
     getClientCisReturnDashboardPage,
     getRedirectManageCISReturnPage
-//    getManageYourCISReturnPage
+//    getManageYourCISReturnPage("800")
   )
 
   setup("manage-client-details", "MClD").withRequests(
@@ -83,6 +83,13 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
   )
 
   setup("manage-contractor-details", "MCoD").withRequests(
+    getAuthPage,
+    postManageAuthPage("Organisation", "EZ00200"),
+    getSession,
+    getManageFrontend,
+    getSignIntoCISPage,
+    getSignIntoCISRouting,
+    getCisReturnDashboardPage,
     getContractorDetailsRedirect,
     getContractorDetailsStartRedirect,
     getContractorDetailsManageRedirect,
@@ -108,8 +115,17 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("standard-monthly-return", "SMRP")
     .withRequests(
-      getFileYourMonthlyCISReturn,
-      postFileYourMonthlyCISReturn,
+      getAuthPage,
+      postManageAuthPage("Organisation", "EZ00275"),
+      getSession,
+      getManageFrontend,
+      getSignIntoCISPage,
+      getSignIntoCISRouting,
+      getCisReturnDashboardPage,
+      getClickManageCISReturnLink,
+      getManageYourCISReturnPage("275"),
+      getFileYourMonthlyCISReturn("275"),
+      postFileYourMonthlyCISReturn("275"),
       getWhichTaxMonthAndYearAreYouFilingAReturnFor,
       postWhichTaxMonthAndYearAreYouFilingAReturnFor,
       getSelectSubcontractors,
@@ -210,10 +226,6 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
       getDeclarationPage,
       postDeclarationPage,
       getMNRFCheckYourAnswersPage,
-      getChangeDoYouWantToSubmitAnInactivityRequestPage,
-      postChangeDoYouWantToSubmitAnInactivityRequestPage("true"),
-      getChangeInactivityWarningPage,
-      getMNRFCheckYourAnswersPage,
       getChangeEnterEmailAddressPage,
       postChangeEnterEmailAddressPage("Submissionsuccessful@test.com"),
       getMNRFCheckYourAnswersPage,
@@ -226,9 +238,9 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("view-returns-history", "VRH").withRequests(
     getClickManageCISReturnLink,
-    getManageYourCISReturnPage,
+    getManageYourCISReturnPage("800"),
     getIncompleteReturnPage,
-    getManageYourCISReturnPage,
+    getManageYourCISReturnPage("800"),
     getTaxYearToViewPage,
     postTaxYearToViewPage("2024 to 2025"),
     getMonthlyReturnHistorySingleYear("2024"),
@@ -238,11 +250,18 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
 
   setup("amend-nil-to-standard", "ANTS")
     .withRequests(
-      getManageYourCISReturnPage,
-      getWhichTaxYearToView,
-      postWhichTaxYearToView("all"),
-      getMonthlyReturnHistoryForAllTaxYears,
-      getConfirmAmendmentRedirect("2024", "9"),
+      getAuthPage,
+      postManageAuthPage("Organisation", "EZ00225"),
+      getSession,
+      getManageFrontend,
+      getSignIntoCISPage,
+      getSignIntoCISRouting,
+      getCisReturnDashboardPage,
+      getManageYourCISReturnPage("225"),
+      getWhichTaxYearToView("225"),
+      postWhichTaxYearToView("225", "all"),
+      getMonthlyReturnHistoryForAllTaxYears("225"),
+      getConfirmAmendmentRedirect("225", "2024", "9"),
       getConfirmAmendmentPage,
       postConfirmAmendmentNilPage,
       getWhatDoYouWantToAmendNilReturn,
@@ -289,11 +308,11 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     )
 
   setup("amend-standard-to-nil", "ASTN").withRequests(
-    getManageYourCISReturnPage,
-    getWhichTaxYearToView,
-    postWhichTaxYearToView("all"),
-    getMonthlyReturnHistoryForAllTaxYears,
-    getConfirmAmendmentRedirect("2024", "6"),
+    getManageYourCISReturnPage("800"),
+    getWhichTaxYearToView("800"),
+    postWhichTaxYearToView("800", "all"),
+    getMonthlyReturnHistoryForAllTaxYears("800"),
+    getConfirmAmendmentRedirect("800", "2024", "6"),
     getConfirmAmendmentPage,
     postConfirmAmendmentStandardPage,
     getWhatDoYouWantToAmendStandardReturn,
@@ -519,7 +538,6 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getPartnershipWrnPage,
     postPartnershipWrnPage("ref12345"),
     getPartnershipCheckYourAnswersPage,
-    postPartnershipCheckYourAnswersPage,
     getChangePartnershipNamePage,
     postChangePartnershipNamePage("CIS Test Partnership Change"),
     getPartnershipCheckYourAnswersPage,
@@ -738,7 +756,9 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getAmendSubcontractorName,
     postAmendSubcontractorName("John", "Middle", "Doe"),
     getSubcontractorInformationPageNoSubbieRef,
+    getAmendNameOptions,
     postAmendNameOptions(1, "tradingName"),
+    getAmendTradingName,
     postAmendTradingName("Individual Trading Ltd"),
     getSubcontractorInformationPageNoSubbieRef,
     getRemoveAddress,
@@ -795,11 +815,11 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getYourSubcontractorListPage,
     getSubcontractorInformationRedirect("4"),
     getCompanySubcontractorInformationPage("4"),
-    postCompanySubcontractorInformationPage,
+    postCompanySubcontractorInformationPage("4"),
     getYourSubcontractorListPage,
     getSubcontractorInformationRedirect("4"),
     getCompanySubcontractorInformationPage("4"),
-    getCancelChanges,
+    getCancelCompanyChanges,
     getYourSubcontractorListPage,
     getSubcontractorInformationRedirect("4"),
     getCompanySubcontractorInformationPage("4"),
@@ -836,7 +856,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     postEnterCompanyRegNumber("PE000000"),
     getEnterCompanyWorksRefNumber,
     postEnterCompanyWorksRefNumber("COMP-789"),
-    postCompanySubcontractorInformationPage,
+    postCompanySubcontractorInformationPageNoSubbieRef,
     getCompanySubcontractorUpdated
   )
 
@@ -979,7 +999,7 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     postEnterTrustUTR("7734321272"),
     getTrustSubcontractorInformationPageNoSubbieRef,
     getEnterTrustWorksRefNumber,
-    postEnterTrustWorksRefNumber("organisation-REF-123"),
+    postEnterTrustWorksRefNumber("Trust-REF-123"),
     getTrustSubcontractorInformationPageNoSubbieRef,
     postTrustSubcontractorInformationPage,
     getTrustSubcontractorUpdated
@@ -992,17 +1012,26 @@ class CisSimulation extends Simulation with PerformanceTestRunner {
     getYourSubcontractorListPage,
     getYourSubcontractorListPage2,
     getDeleteStatus("7"),
-    getCannotDeletePage,
+    getCannotDeletePage("7"),
     getYourSubcontractorListPage,
     getDeleteStatus("2"),
-    getDeleteSubcontractorOption,
-    postDeleteSubcontractorOption("true"),
-    getSubcontractorDeleted
+    getDeleteSubcontractorOption("2"),
+    postDeleteSubcontractorOption("2", "true"),
+    getSubcontractorDeleted("2")
   )
 
   setup("verify-subcontractor", "VSP")
     .withRequests(
-      getVerifySubcontractor("800"),
+      getAuthPage,
+      postManageAuthPage("Organisation", "EZ101800"),
+      getSession,
+      getManageFrontend,
+      getSignIntoCISPage,
+      getSignIntoCISRouting,
+      getCisReturnDashboardPage,
+      getClickSubcontractorsLink,
+      getManageYourCISReturnSubcontractorPage("1"),
+      getVerifySubcontractor("1"),
       getVerifyWhichSubcontractorPage,
       postVerifyWhichSubcontractorPage(),
       getReverifyExistingSubcontractorPage,

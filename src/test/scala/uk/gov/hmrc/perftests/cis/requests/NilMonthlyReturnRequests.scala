@@ -32,13 +32,13 @@ object NilMonthlyReturnRequests extends ServicesConfiguration with CisPerformanc
 
   val getFileYourNilReturnPage: HttpRequestBuilder =
     http("[get ] File your nil return page")
-      .get(cisFrontendUrl + "/monthly-return/file-your-nil-return/800")
+      .get(session => cisFrontendUrl + "/monthly-return/file-your-nil-return/" + UserData.forUser(session)._2)
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postFileYourNilReturnPage: HttpRequestBuilder =
     http("[post] File your nil return page")
-      .post(cisFrontendUrl + "/monthly-return/file-your-nil-return/800")
+      .post(session => cisFrontendUrl + "/monthly-return/file-your-nil-return/" + UserData.forUser(session)._2)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
       .check(headerRegex("Location", "/date-confirm-payments/([^/?]+)").saveAs("flowId"))

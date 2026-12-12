@@ -25,12 +25,12 @@ object ManageContractorDetailsRequests extends ServicesConfiguration with CisPer
 
   val getContractorDetailsRedirect: HttpRequestBuilder =
     http("[get ] Contractor details redirect")
-      .get(cisManageFrontendUrl + "/agent/manage-construction-industry-scheme-account/800/target/contractorDetails")
+      .get(cisManageFrontendUrl + "/org/manage-construction-industry-scheme-account/target/contractorDetails")
       .check(status.is(303))
 
   val getContractorDetailsStartRedirect: HttpRequestBuilder =
     http("[get ] Contractor details manage redirect")
-      .get(cisManageContractorUrl + "/contractor-details/manage/start/800")
+      .get(cisManageContractorUrl + "/contractor-details/manage/start/200")
       .check(status.is(303))
       .check(headerRegex("Location", "/contractor-details/manage/([^/?]+)").saveAs("flowId"))
 

@@ -25,18 +25,18 @@ object DeleteSubcontractorRequests extends ServicesConfiguration with CisPerform
 
   val getRetrieveSubcontractorList: HttpRequestBuilder =
     http("[get ] Retrieve subcontractor list")
-      .get(cisManageFrontendUrl + "/subcontractors/retrieve")
+      .get(cisManageFrontendUrl + "/subcontractors/800/get-subcontractor-list")
       .check(status.is(303))
 
   val getYourSubcontractorListPage: HttpRequestBuilder =
     http("[get ] Your subcontractors")
-      .get(cisManageFrontendUrl + "/subcontractors/800/your-subcontractors")
+      .get(cisManageFrontendUrl + "/subcontractors/800/view-your-subcontractors")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val getYourSubcontractorListPage2: HttpRequestBuilder =
     http("[get ] Your subcontractors (page 2 of 2)")
-      .get(cisManageFrontendUrl + "/subcontractors/800/your-subcontractors")
+      .get(cisManageFrontendUrl + "/subcontractors/800/view-your-subcontractors")
       .queryParam("page", "2")
       .queryParam("sortBy", "name")
       .queryParam("sortOrder", "ascending")
@@ -45,29 +45,29 @@ object DeleteSubcontractorRequests extends ServicesConfiguration with CisPerform
 
   def getDeleteStatus(id: String): HttpRequestBuilder =
     http("[get ] Delete status")
-      .get(cisManageFrontendUrl + s"/subcontractors/$id/delete-status")
+      .get(cisManageFrontendUrl + s"/subcontractors/800/$id/delete-status")
       .check(status.is(303))
 
-  val getCannotDeletePage: HttpRequestBuilder =
+  def getCannotDeletePage(id: String): HttpRequestBuilder =
     http("[get ] Cannot delete subcontractor")
-      .get(cisManageFrontendUrl + "/subcontractors/cannot-delete-subcontractor-warning")
+      .get(cisManageFrontendUrl + s"/subcontractors/800/cannot-delete-subcontractor-warning/$id")
       .check(status.is(200))
 
-  val getDeleteSubcontractorOption: HttpRequestBuilder =
+  def getDeleteSubcontractorOption(id: String): HttpRequestBuilder =
     http("[get ] Are you sure you want to delete subcontractor?")
-      .get(cisManageFrontendUrl + "/subcontractors/delete-subcontractor/2")
+      .get(cisManageFrontendUrl + s"/subcontractors/800/delete-subcontractor/$id")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
-  def postDeleteSubcontractorOption(option: String): HttpRequestBuilder =
+  def postDeleteSubcontractorOption(id: String, option: String): HttpRequestBuilder =
     http("[post] Are you sure you want to delete subcontractor?")
-      .post(cisManageFrontendUrl + "/subcontractors/delete-subcontractor/2")
+      .post(cisManageFrontendUrl + s"/subcontractors/800/delete-subcontractor/$id")
       .formParam("value", option)
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
-  val getSubcontractorDeleted: HttpRequestBuilder =
+  def getSubcontractorDeleted(id: String): HttpRequestBuilder =
     http("[get ] Subcontractor deleted")
-      .get(cisManageFrontendUrl + "/subcontractors/subcontractor-deleted")
+      .get(cisManageFrontendUrl + s"/subcontractors/800/subcontractor-deleted/$id")
       .check(status.is(200))
 }
